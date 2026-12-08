@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球数据图谱</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#081017;--panel:#101b24;--line:#263743;--ink:#edf5f7;
+  --muted:#a9bbc7;--accent:#77e9cf;--active:#183934;--mono:"IBM Plex Mono",Consolas,monospace;
+  font-family:Geist,Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 64% -12%,#162d37 0,transparent 54%),var(--bg);color:var(--ink);min-height:100vh}
+main{max-width:1560px;margin:auto;padding:clamp(18px,3vw,44px)}
+button,input,select{font:inherit;color:inherit}
+button,select,a{touch-action:manipulation}
+button,select{
+  background:#12222b;border:1px solid var(--line);border-radius:8px;padding:.54rem .74rem;min-height:40px
+}
+button{cursor:pointer}
+button:hover,select:hover{border-color:#72a3ad;background:#18313a}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
+button[aria-pressed=true]{background:var(--active);color:#adffed;border-color:#39786c}
+a{color:var(--accent);overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,5vw,60px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+header p{color:var(--muted);margin-top:11px;line-height:1.5;max-width:65ch}
+.header-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+#sample{color:#ffe09d;border:1px solid #705d30;background:#362e1b;border-radius:5px;padding:3px 7px}
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px
+}
+.toolbar label,.map-tools label,.comparison-tools label{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.toolbar select{max-width:min(57vw,420px);color:var(--ink)}
+.switch{display:flex;gap:6px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(266px,310px);gap:14px}
+.stage{
+  position:relative;isolation:isolate;min-height:clamp(480px,59vh,750px);overflow:hidden;border-radius:14px;
+  background:#09141e;border:1px solid #30434e
+}
+#globe{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+#selected-signal{position:absolute;width:0;height:0;pointer-events:none}
+#selected-signal::before,#selected-signal::after{
+  content:"";position:absolute;inset:-15px;width:30px;height:30px;border:1px solid #fff0ad;
+  border-radius:50%;transform:scale(.25);animation:signal-wave 3.2s ease-out infinite
+}
+#selected-signal::after{animation-delay:1.6s}
+@keyframes signal-wave{0%{transform:scale(.25);opacity:.8}78%,100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){#selected-signal{display:none}}
+.stage-head{position:absolute;top:21px;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.stage-head h2{font-size:clamp(17px,2.1vw,28px);letter-spacing:-.035em;line-height:1.2}
+.stage-head p{font-size:.76rem;margin-top:6px;color:var(--muted);line-height:1.4}
+.compass{font:12px var(--mono);color:#beeee3;white-space:nowrap;letter-spacing:.04em;padding-top:4px}
+.map-tools{
+  position:absolute;bottom:16px;left:16px;right:16px;display:flex;gap:8px;align-items:flex-end;justify-content:space-between;
+  pointer-events:none
+}
+.map-tools .controls,.map-tools label{pointer-events:auto}
+.controls{display:flex;gap:5px}
+.controls button,.map-tools select{min-width:36px;min-height:36px;padding:.34rem .6rem;background:#0e1e27ed}
+.map-tools select{font-size:.75rem}
+#tip{
+  position:absolute;z-index:2;background:#102430f5;border:1px solid #557884;border-radius:7px;padding:7px 11px;font-size:.76rem;
+  color:var(--ink);pointer-events:none;max-width:calc(100% - 20px);transform:translate(-50%,-100%);overflow-wrap:anywhere
+}
+.side{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.list-head{display:flex;flex-direction:column;gap:12px;padding:16px 14px 12px}
+.list-head h2{font-size:1.05rem}
+.list-head input{
+  width:100%;padding:.6rem .68rem;min-height:40px;border-radius:8px;background:#0b161e;border:1px solid #3a535d
+}
+.list-head input::placeholder{color:#9badb7}
+#markets{margin:0;padding:0 10px 10px;list-style:none;overflow:auto;max-height:380px}
+#markets li+li{margin-top:3px}
+.market-button{
+  position:relative;isolation:isolate;text-align:left;display:grid;grid-template-columns:2.5ch minmax(0,1fr) minmax(0,auto);
+  align-items:center;gap:7px;width:100%;border-color:transparent;background:#14222c;
+  padding:8px 7px;font-size:.81rem;overflow:hidden
+}
+.market-button:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:var(--fill,0%);background:#25445166}
+.market-button[aria-current=true]{border-color:#4f9c8c;background:#183a38}
+.market-button span{overflow-wrap:anywhere}
+.market-rank,.market-value{font:11px var(--mono)}
+.market-rank{color:#9aafba}
+.market-value{color:#d6efed;text-align:right}
+.empty{padding:13px 15px;color:var(--muted);font-size:.85rem}
+.detail{border-top:1px solid var(--line);padding:15px 14px 18px;margin-top:auto;min-width:0}
+.detail h3{font-size:1.16rem;letter-spacing:-.03em;margin-bottom:6px}
+.detail dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:7px 10px;font-size:.8rem;margin:12px 0}
+.detail dd,.detail dt{margin:0;overflow-wrap:anywhere}
+.detail dt,.detail p{color:var(--muted)}
+.detail dd{text-align:right;max-width:26ch}
+.detail p{font-size:.78rem;line-height:1.55;overflow-wrap:anywhere}
+.detail ul{margin:9px 0 0;padding-left:18px;font-size:.79rem}
+.detail li+li{margin-top:6px}
+.comparison-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#comparison{padding:clamp(14px,2.5vw,24px);min-width:0}
+#comparison h2{font-size:clamp(17px,2.1vw,26px);letter-spacing:-.035em}
+#comparison p{color:var(--muted);font-size:.82rem;line-height:1.6;margin:9px 0}
+#scatter{position:relative;height:clamp(290px,43vh,500px);width:100%;overflow:hidden}
+#scatter canvas{width:100%;height:100%;display:block;cursor:crosshair}
+#pair-list{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#pair-list summary{cursor:pointer;margin-bottom:8px}
+#pair-grid{overflow:auto;max-height:260px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.8rem}
+th,td{padding:6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:nth-child(2),td:nth-child(3){font-family:var(--mono)}
+td button{min-height:28px;padding:.19rem .35rem;text-align:left}
+.footer{margin-top:13px;color:var(--muted);font-size:.75rem;line-height:1.55}
+.footer summary{cursor:pointer}
+@media(max-width:760px){
+  main{padding:14px}
+  header{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:15px}
+  .header-meta{align-items:center;flex-direction:row;flex-wrap:wrap}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .stage{min-height:clamp(340px,57dvh,490px)}
+  .stage-head{left:14px;top:15px;right:14px}
+  .map-tools{left:10px;right:10px;bottom:10px}
+  .side{display:grid;grid-template-columns:minmax(0,1fr)}
+  #markets{max-height:240px}
+}
+@media(max-width:385px){
+  .toolbar,.toolbar label{gap:6px}
+  .toolbar select{max-width:68vw}
+  .compass{font-size:10px}
+  th,td{padding:5px 3px;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1 id="title"></h1><p id="subtitle" hidden></p></div>
+    <div class="header-meta"><span id="sample" hidden>模拟数据</span><time id="as-of"></time></div>
+  </header>
+  <div class="toolbar">
+    <label>对象 <select id="entity"></select></label><label>年份 <select id="year"></select></label>
+    <label>指标 <select id="metric"><option value="stock">存量</option><option value="flow">年度量</option></select></label>
+    <div class="switch" id="view-buttons" hidden aria-label="切换视图">
+      <button type="button" id="map-view" aria-pressed="true">存量地图</button>
+      <button type="button" id="pair-view" aria-pressed="false">存量与新增</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="stage" id="stage" aria-labelledby="map-title">
+      <canvas id="globe" tabindex="0" aria-label="交互式 3D 地球。方向键旋转，加号和减号缩放，Home 恢复视角。也可使用国家列表定位。"></canvas>
+      <div id="selected-signal" aria-hidden="true" hidden></div>
+      <div class="stage-head">
+        <div><h2 id="map-title"></h2><p id="map-count"></p></div>
+        <div class="compass" id="compass" aria-hidden="true"></div>
+      </div>
+      <div id="tip" hidden></div>
+      <div class="map-tools">
+        <label>柱高 <select id="scale"><option value="sqrt">平方根</option><option value="linear">线性</option><option value="log">对数</option></select></label>
+        <div class="controls" aria-label="地球视角">
+          <button type="button" id="zoom-out" aria-label="缩小">−</button>
+          <button type="button" id="zoom-in" aria-label="放大">+</button>
+          <button type="button" id="reset" aria-label="恢复视角">复位</button>
+        </div>
+      </div>
+    </section>
+    <section id="comparison" class="panel" aria-labelledby="pair-title" hidden>
+      <div class="comparison-tools">
+        <h2 id="pair-title">存量与新增</h2>
+
+      </div>
+      <p id="pair-status" aria-live="polite"></p>
+      <p id="pair-axes"></p>
+      <div id="scatter"><canvas aria-label="存量与新增散点图，可通过下方国家数据表操作"></canvas></div>
+      <details id="pair-list">
+        <summary>查看可对照国家和数值</summary>
+        <div id="pair-grid"><table><thead><tr><th scope="col">国家／地区</th><th scope="col" id="stock-head"></th><th scope="col" id="flow-head"></th></tr></thead><tbody id="pair-body"></tbody></table></div>
+      </details>
+    </section>
+    <aside class="panel side" aria-labelledby="list-title">
+      <div class="list-head"><h2 id="list-title">国家／地区</h2><input type="search" id="search" aria-label="搜索国家或地区" placeholder="搜索国家、地区或三字代码" autocomplete="off"></div>
+      <ol id="markets"></ol>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </aside>
+  </div>
+  <div class="footer"><p><a href="https://github.com/PDBen-Auto/geo-data-atlas-skill">Geo Data Atlas · PDBen-Auto</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth public-domain basemap</a>. Generalized boundaries; not a statement of sovereignty. Public edition 1.0.0.</p>
+    <details><summary>地图交互与统计口径</summary><p>拖动旋转地球，通过滚轮或地图按钮缩放。点按柱体、地图或国家列表查看详情。柱高依据所选刻度随存量变化，精确数值见列表和详情。空白表示该项暂无数据。</p></details>
+  </div>
+<noscript>请在浏览器中启用 JavaScript 以打开数据图谱。</noscript>
+</main>
+<script type="application/json" id="atlas-data">__ATLAS_DATA__</script>
+<script>
+"use strict";
+
+const select = selector => document.querySelector(selector);
+const {dataset, world} = JSON.parse(select("#atlas-data").textContent);
+const number = new Intl.NumberFormat("zh-CN", {maximumSignificantDigits: 15});
+const compact = new Intl.NumberFormat("zh-CN", {notation:"compact", maximumFractionDigits:1});
+const countryById = new Map(world.map(country => [country.id,country]));
+const sourceById = new Map(dataset.sources.map(source => [source.id,source]));
+const entityById = new Map(dataset.entities.map(entity => [entity.id,entity]));
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const entityEl = select("#entity");
+const yearEl = select("#year");
+const marketsEl = select("#markets");
+const searchEl = select("#search");
+const detailEl = select("#detail");
+const globe = select("#globe");
+const stage = select("#stage");
+const scatter = select("#scatter canvas");
+const ctx = globe.getContext("2d");
+const scatterCtx = scatter.getContext("2d");
+const tip = select("#tip");
+const selectedSignal = select("#selected-signal");
+const radians = Math.PI / 180;
+const distance = 5.8, horizon = 1 / distance;
+const defaultPose = {lon:13, lat:21, zoom:1};
+const recordsByEntity = new Map();
+for (const record of dataset.records) {
+  if (!recordsByEntity.has(record.entity)) recordsByEntity.set(record.entity,new Map());
+  const years = recordsByEntity.get(record.entity);
+  if (!years.has(record.year)) years.set(record.year,new Map());
+  years.get(record.year).set(record.country,record);
+}
+let view = "map";
+let activeId = "";
+let rows = new Map();
+let ranked = [];
+let stockMax = 0;
+let color = "#77e9cf";
+let width = 1, height = 1;
+let radius = 1, cx = 0, cy = 0;
+let cosLon = 1, sinLon = 0, cosLat = 1, sinLat = 0;
+let globeFrame = 0, tweenFrame = 0;
+let landPicks = [], barPicks = [], scatterPicks = [];
+let drag = null;
+let pose = {...defaultPose};
+const hasValue = value => Number.isFinite(value);
+const clamp = (value, low, high) => Math.max(low,Math.min(high,value));
+const format = (value, unit) => hasValue(value) ? number.format(value) + (unit ? " " + unit : "") : "暂无数据";
+const wrap = value => ((value + 180) % 360 + 360) % 360 - 180;
+function make(tag,text,attributes = {}) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+  return node;
+}
+function sectionLabel(metric) {
+  return metric.unit ? metric.label + "（" + metric.unit + "）" : metric.label;
+}
+function sphere(lon,lat) {
+  const a = lon*radians, b = lat*radians;
+  return [Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)];
+}
+const features = world.map(country => {
+  const {type,coordinates} = country.geometry;
+  const polygons = type === "Polygon" ? [coordinates] : type === "MultiPolygon" ? coordinates : [];
+  return {
+    country,
+    center:sphere(...country.center),
+    polygons:polygons.map(polygon => polygon.map(ring => ring.map(([lon,lat]) => sphere(lon,lat))))
+  };
+});
+const graticule = [];
+for (let lat = -60; lat <= 60; lat += 30) {
+  graticule.push(Array.from({length:121},(_,i) => sphere(i*3-180,lat)));
+}
+for (let lon = -180; lon < 180; lon += 30) {
+  graticule.push(Array.from({length:61},(_,i) => sphere(lon,i*3-90)));
+}
+function rotate([x,y,z]) {
+  const z1 = sinLon*x + cosLon*z;
+  return [cosLon*x - sinLon*z,cosLat*y - sinLat*z1,sinLat*y + cosLat*z1];
+}
+function project([x,y,z]) {
+  const factor = radius * distance/(distance-z);
+  return [cx + x*factor, cy - y*factor];
+}
+function intersectHorizon(a,b) {
+  const t = (horizon-a[2])/(b[2]-a[2]);
+  return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,horizon];
+}
+function visibleRing(ring) {
+  if (ring.every(point => point[2] < horizon)) return [];
+  const visible = [];
+  for (let i=0;i<ring.length;i++) {
+    const point = ring[i], next = ring[(i+1)%ring.length];
+    const near = point[2] >= horizon, nextNear = next[2] >= horizon;
+    if (near) visible.push(point);
+    if (near !== nextNear) visible.push(intersectHorizon(point,next));
+  }
+  return visible;
+}
+function trace(path,points) {
+  path.moveTo(...points[0]);
+  for (let i=1;i<points.length;i++) path.lineTo(...points[i]);
+}
+function setCanvasResolution(canvas,context) {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio || 1,2);
+  const pixelsWide = Math.max(1,Math.round(rect.width*ratio));
+  const pixelsHigh = Math.max(1,Math.round(rect.height*ratio));
+  if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) {
+    canvas.width = pixelsWide;
+    canvas.height = pixelsHigh;
+  }
+  context.setTransform(ratio,0,0,ratio,0,0);
+  return rect;
+}
+function paintAtmosphere(edge) {
+  const halo = ctx.createRadialGradient(cx,cy,edge*.87,cx,cy,edge*1.2);
+  halo.addColorStop(0,"#1d627e00");
+  halo.addColorStop(.32,"#4bb4d744");
+  halo.addColorStop(1,"#1d627e00");
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(cx,cy,edge*1.2,0,Math.PI*2);
+  ctx.fill();
+  const water = ctx.createRadialGradient(cx-edge*.32,cy-edge*.42,edge*.04,cx,cy,edge*1.08);
+  water.addColorStop(0,"#183e52");
+  water.addColorStop(.52,"#133042");
+  water.addColorStop(1,"#06101b");
+  ctx.fillStyle = water;
+  ctx.beginPath();
+  ctx.arc(cx,cy,edge,0,Math.PI*2);
+  ctx.fill();
+}
+function paintGraticule() {
+  ctx.beginPath();
+  for (const line of graticule) {
+    const rotated = line.map(rotate);
+    for (let i=1;i<rotated.length;i++) {
+      let a = rotated[i-1], b = rotated[i];
+      if (a[2] < horizon && b[2] < horizon) continue;
+      if (a[2] < horizon) a = intersectHorizon(a,b);
+      if (b[2] < horizon) b = intersectHorizon(a,b);
+      ctx.moveTo(...project(a));
+      ctx.lineTo(...project(b));
+    }
+  }
+  ctx.lineWidth = .6;
+  ctx.strokeStyle = "#81b9cc31";
+  ctx.stroke();
+}
+function paintCountries() {
+  landPicks = [];
+  for (const feature of features) {
+    if (!feature.polygons.length) continue;
+    const path = new Path2D();
+    let drawn = false;
+    for (const polygon of feature.polygons) {
+      for (const ring of polygon) {
+        const visible = visibleRing(ring.map(rotate));
+        if (visible.length < 3) continue;
+        trace(path,visible.map(project));
+        path.closePath();
+        drawn = true;
+      }
+    }
+    if (!drawn) continue;
+    const id = feature.country.id;
+    const active = id === activeId;
+    const mapped = hasValue(rows.get(id)?.[metricKey]);
+    const depth = clamp(rotate(feature.center)[2],0,1);
+    ctx.fillStyle = active ? "#377c72" : mapped ? "rgba(32,87,92," + (.68+depth*.26) + ")" : "rgba(43,63,73," + (.62+depth*.25) + ")";
+    ctx.fill(path,"evenodd");
+    ctx.strokeStyle = active ? "#a5fff0" : "#6ca3b086";
+    ctx.lineWidth = active ? 1.15 : .55;
+    ctx.stroke(path);
+    landPicks.push({id,path});
+  }
+}
+function scaled(value) {
+  if (!stockMax) return 0;
+  switch (select("#scale").value) {
+    case "linear": return value/stockMax;
+    case "log": return Math.log1p(value)/Math.log1p(stockMax);
+    default: return Math.sqrt(value/stockMax);
+  }
+}
+function paintBars() {
+  barPicks = [];
+  selectedSignal.hidden = true;
+  const items = [];
+  for (const feature of features) {
+    const id = feature.country.id;
+    const value = rows.get(id)?.[metricKey];
+    const active = id === activeId;
+    if (!hasValue(value) && !active) continue;
+    const center = rotate(feature.center);
+    if (center[2] < horizon + .012) continue;
+    items.push({center,id,value,active});
+  }
+  items.sort((a,b) => a.center[2]-b.center[2]);
+  for (const {center,id,value,active} of items) {
+    const base = project(center);
+    const marker = active ? "#f0e6a9" : color;
+    const shadow = ctx.createRadialGradient(...base,0,...base,active ? 18 : 11);
+    shadow.addColorStop(0,marker+"ad");
+    shadow.addColorStop(1,marker+"00");
+    ctx.fillStyle = shadow;
+    ctx.beginPath();
+    ctx.arc(...base,active ? 18 : 11,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(...base,active ? 4 : 2.6,0,Math.PI*2);
+    ctx.fillStyle = marker;
+    ctx.fill();
+    if (active) {
+      selectedSignal.hidden = false;
+      selectedSignal.style.left = base[0] + "px";
+      selectedSignal.style.top = base[1] + "px";
+    }
+    if (!hasValue(value) || value === 0) {
+      barPicks.push({id,x:base[0],y:base[1],height:0,half:7});
+      continue;
+    }
+    // Vertical extrusions keep a visible height even when looking head-on at a country.
+    const pillarHeight = radius*.51*scaled(value);
+    const half = active ? 5.7 : 4.1;
+    const [x,y] = base;
+    const top = y - pillarHeight;
+    const fill = ctx.createLinearGradient(x,y,x,top);
+    fill.addColorStop(0,marker+"26");
+    fill.addColorStop(.72,marker+"c9");
+    fill.addColorStop(1,marker);
+    ctx.fillStyle = fill;
+    ctx.fillRect(x-half,y-pillarHeight,half*2,pillarHeight);
+    ctx.fillStyle = marker+"75";
+    ctx.beginPath();
+    trace(ctx,[[x+half,y],[x+half+3,y-2],[x+half+3,top-2],[x+half,top]]);
+    ctx.fill();
+    ctx.fillStyle = active ? "#fff3c5" : "#d4fff0";
+    ctx.beginPath();
+    trace(ctx,[[x-half,top],[x-half+3,top-2],[x+half+3,top-2],[x+half,top]]);
+    ctx.fill();
+    barPicks.push({id,x,y,height:pillarHeight,half:half+6});
+  }
+}
+function paintBackdrop() {
+  const bg = ctx.createLinearGradient(0,0,width,height);
+  bg.addColorStop(0,"#101f2c");
+  bg.addColorStop(.65,"#08131d");
+  bg.addColorStop(1,"#0e2429");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,width,height);
+  ctx.fillStyle = "#98c1cf78";
+  for (let i=1;i<132;i++) {
+    const x = ((i*409)%997)*width/997;
+    const y = ((i*233)%1013)*height/1013;
+    const size = i%9 === 0 ? 1.4 : .8;
+    ctx.fillRect(x,y,size,size);
+  }
+  ctx.strokeStyle = "#6e9fac25";
+  ctx.lineWidth = .7;
+  ctx.beginPath();
+  ctx.moveTo(0,cy);
+  ctx.lineTo(width,cy);
+  ctx.moveTo(cx,0);
+  ctx.lineTo(cx,height);
+  ctx.stroke();
+}
+function paintGlobe() {
+  globeFrame = 0;
+  if (view !== "map") return;
+  ({width,height} = setCanvasResolution(globe,ctx));
+  cx = width*.5;
+  cy = height*.52;
+  radius = Math.min(width*.394,height*.371)*pose.zoom;
+  const edge = radius/Math.sqrt(1-horizon*horizon);
+  cosLon = Math.cos(pose.lon*radians);
+  sinLon = Math.sin(pose.lon*radians);
+  cosLat = Math.cos(pose.lat*radians);
+  sinLat = Math.sin(pose.lat*radians);
+  paintBackdrop();
+  paintAtmosphere(edge);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx,cy,edge,0,2*Math.PI);
+  ctx.clip();
+  paintGraticule();
+  paintCountries();
+  ctx.restore();
+  ctx.strokeStyle = "#7dcce8ad";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx,cy,edge,0,2*Math.PI);
+  ctx.stroke();
+  paintBars();
+  const lon = wrap(pose.lon);
+  select("#compass").textContent = Math.abs(lon).toFixed(0) + "°" + (lon < 0 ? "W" : "E") + " / " + Math.abs(pose.lat).toFixed(0) + "°" + (pose.lat < 0 ? "S" : "N");
+}
+function queueGlobe() {
+  if (!globeFrame && view === "map") globeFrame = requestAnimationFrame(paintGlobe);
+}
+
+function renderList() {
+  const query = searchEl.value.trim().toLocaleLowerCase();
+  const rankById = new Map(ranked.map(({country},i) => [country.id,i+1]));
+  const candidates = query
+    ? world.filter(country => [country.name,country.en,country.id].some(value => (value || "").toLocaleLowerCase().includes(query)))
+      .sort((a,b) => (rankById.get(a.id) || Infinity) - (rankById.get(b.id) || Infinity))
+    : ranked.map(({country}) => country);
+  if (!candidates.length) {
+    marketsEl.replaceChildren(make("li",query ? "未找到匹配的国家或地区" : "当前对象和年份暂无可绘制数值",{class:"empty"}));
+    return;
+  }
+  const metric = activeMetric();
+  const items = candidates.map(country => {
+    const button = make("button",undefined,{type:"button",class:"market-button","data-country":country.id});
+    const value = rows.get(country.id)?.[metricKey];
+    button.setAttribute("aria-current",String(country.id === activeId));
+    if (hasValue(value) && stockMax) button.style.setProperty("--fill",(scaled(value)*100).toFixed(1)+"%");
+    button.append(make("span",rankById.get(country.id) || "·",{class:"market-rank"}));
+    button.append(make("span",country.name));
+    button.append(make("span",format(value,metric.unit),{class:"market-value"}));
+    const li = make("li");
+    li.append(button);
+    return li;
+  });
+  marketsEl.replaceChildren(...items);
+}
+function renderDetail() {
+  const country = countryById.get(activeId);
+  if (!country) {
+    detailEl.replaceChildren(make("p","点按地图或搜索国家以查看详情。"));
+    return;
+  }
+  const record = rows.get(activeId);
+  const labels = make("dl");
+  const add = (label,value) => labels.append(make("dt",label),make("dd",value));
+  add(dataset.stock.label,format(record?.stock,dataset.stock.unit));
+  if (record?.stockRange) {
+    const [low,high] = record.stockRange;
+    add("存量区间",number.format(low)+"–"+format(high,dataset.stock.unit));
+  }
+  if (dataset.flow) add(dataset.flow.label,format(record?.flow,dataset.flow.unit));
+  if (record?.stockDate) add("存量日期",record.stockDate);
+  detailEl.replaceChildren(make("h3",country.name),make("p",[country.en !== country.name ? country.en : "",country.id,yearEl.value].filter(Boolean).join(" · ")),labels);
+  if (!record) detailEl.append(make("p","该国家在当前对象和年份下暂无记录。"));
+  if (record?.note) detailEl.append(make("p",record.note));
+  const sources = (record?.sourceIds || []).map(id => sourceById.get(id)).filter(Boolean);
+  if (sources.length) {
+    const list = make("ul",undefined,{"aria-label":"数据来源"});
+    for (const source of sources) {
+      const item = make("li");
+      if (source.url && /^https?:\/\//i.test(source.url)) {
+        item.append(make("a",source.label,{href:source.url,target:"_blank",rel:"noopener noreferrer"}));
+      } else {
+        item.textContent = source.label;
+      }
+      list.append(item);
+    }
+    detailEl.append(list);
+  }
+}
+function focusCountry(id, animate = true) {
+  const country = countryById.get(id);
+  if (!country) return;
+  activeId = id;
+  for (const button of marketsEl.querySelectorAll("[data-country]")) {
+    button.setAttribute("aria-current",String(button.dataset.country === id));
+  }
+  renderDetail();
+  if (view === "comparison") paintScatter();
+  const [lon,lat] = country.center;
+  moveCamera({lon,lat,zoom:pose.zoom},animate);
+  try { history.replaceState(null,"","#"+id); } catch {}
+}
+function moveCamera(next,animate) {
+  cancelAnimationFrame(tweenFrame);
+  if (!animate || motion.matches || view !== "map") {
+    pose = {...next};
+    queueGlobe();
+    return;
+  }
+  const start = performance.now();
+  const from = {...pose};
+  const lonTravel = wrap(next.lon-from.lon);
+  function step(now) {
+    const t = clamp((now-start)/520,0,1);
+    const easing = 1 - (1-t)**3;
+    pose = {lon:from.lon+lonTravel*easing,lat:from.lat+(next.lat-from.lat)*easing,zoom:from.zoom+(next.zoom-from.zoom)*easing};
+    queueGlobe();
+    if (t < 1) tweenFrame = requestAnimationFrame(step);
+  }
+  tweenFrame = requestAnimationFrame(step);
+}
+function paintView() {
+  select("#map-view").setAttribute("aria-pressed",String(view === "map"));
+  select("#pair-view").setAttribute("aria-pressed",String(view === "comparison"));
+  stage.hidden = view !== "map";
+  select("#comparison").hidden = view !== "comparison";
+  tip.hidden = true;
+  if (view === "map") queueGlobe();
+  else {
+    renderPairs();
+    requestAnimationFrame(paintScatter);
+  }
+}
+function activeMetric() {
+  return metricKey === "flow" ? dataset.flow : dataset.stock;
+}
+let metricKey = "stock";
+function applyYear(keepMetric = false) {
+  const list = recordsByEntity.get(entityEl.value);
+  rows = list?.get(Number(yearEl.value)) || new Map();
+  const records = [...rows.values()];
+  const stockAvailable = records.some(record => hasValue(record.stock));
+  const flowAvailable = dataset.flow && records.some(record => hasValue(record.flow));
+  if (!keepMetric || (metricKey === "flow" && !dataset.flow)) metricKey = stockAvailable || !flowAvailable ? "stock" : "flow";
+  select("#metric").value = metricKey;
+  select("#metric").querySelector('[value="flow"]').disabled = !dataset.flow;
+  const metric = activeMetric();
+  ranked = records.filter(record => hasValue(record[metricKey]))
+    .map(record => ({country:countryById.get(record.country),value:record[metricKey]}))
+    .sort((a,b) => b.value-a.value || a.country.name.localeCompare(b.country.name,"zh-CN"));
+  stockMax = ranked[0]?.value || 0;
+  select("#map-view").textContent = metricKey === "stock" ? "存量地图" : "新增地图";
+  select("#map-title").textContent = metric.label + "地图";
+  select("#map-count").textContent = [yearEl.value,ranked.length + " 个有数值的国家／地区"].filter(Boolean).join(" · ");
+  if (!activeId || !rows.has(activeId)) activeId = ranked[0]?.country.id || "";
+  renderList();
+  renderDetail();
+  paintView();
+}
+function applyEntity(keepYear) {
+  const entity = entityById.get(entityEl.value);
+  color = /^#[0-9a-f]{6}$/i.test(entity.color || "") ? entity.color : "#77e9cf";
+  const years = recordsByEntity.get(entity.id) || new Map();
+  const oldYear = keepYear ? Number(yearEl.value) : 0;
+  const available = [...years.keys()].sort((a,b)=>b-a);
+  const stockYear = available.find(year => [...years.get(year).values()].some(record => hasValue(record.stock)));
+  const populatedYear = available.find(year => [...years.get(year).values()].some(record => hasValue(record.flow)));
+  yearEl.replaceChildren(...available.map(year => make("option",year,{value:year})));
+  yearEl.disabled = !available.length;
+  yearEl.value = available.includes(oldYear) ? oldYear : (stockYear ?? populatedYear ?? available[0] ?? "");
+  applyYear();
+  if (activeId) focusCountry(activeId,false);
+}
+function pairRows() {
+  return [...rows.values()].filter(record => hasValue(record.stock) && hasValue(record.flow))
+    .sort((a,b) => b.stock-a.stock);
+}
+function renderPairs() {
+  const pairs = pairRows();
+  const missing = rows.size-pairs.length;
+  select("#pair-status").textContent = [yearEl.value,pairs.length+" 个国家／地区可对照",missing ? missing+" 个缺少至少一项" : ""].filter(Boolean).join(" · ");
+  select("#pair-axes").textContent = "横轴 "+sectionLabel(dataset.stock)+" / 纵轴 "+sectionLabel(dataset.flow)+"，均为同一年数值";
+  select("#scatter").hidden = !pairs.length;
+  select("#pair-list").hidden = !pairs.length;
+  select("#pair-body").replaceChildren(...pairs.map(record => {
+    const row = make("tr");
+    const country = make("td");
+    country.append(make("button",countryById.get(record.country).name,{type:"button","data-country":record.country}));
+    row.append(country,make("td",format(record.stock,dataset.stock.unit)),make("td",format(record.flow,dataset.flow.unit)));
+    return row;
+  }));
+}
+function paintScatter() {
+  if (view !== "comparison" || select("#scatter").hidden) return;
+  const pairs = pairRows();
+  const {width:plotWidth,height:plotHeight} = setCanvasResolution(scatter,scatterCtx);
+  const left = plotWidth < 420 ? 46 : 68;
+  const top = 22, bottom = plotHeight-39, right = plotWidth-20;
+  const maxStock = Math.max(...pairs.map(record => record.stock)) || 1;
+  const maxFlow = Math.max(...pairs.map(record => record.flow)) || 1;
+  scatterCtx.clearRect(0,0,plotWidth,plotHeight);
+  scatterCtx.textBaseline = "middle";
+  scatterCtx.font = "11px Consolas, monospace";
+  for (let i=0;i<=4;i++) {
+    const ratio = i/4;
+    const x = left+(right-left)*ratio, y = bottom-(bottom-top)*ratio;
+    scatterCtx.beginPath();
+    scatterCtx.moveTo(left,y);
+    scatterCtx.lineTo(right,y);
+    scatterCtx.moveTo(x,top);
+    scatterCtx.lineTo(x,bottom);
+    scatterCtx.strokeStyle = "#4666748a";
+    scatterCtx.stroke();
+    scatterCtx.fillStyle = "#b2c3cd";
+    scatterCtx.textAlign = "right";
+    scatterCtx.fillText(compact.format(maxFlow*ratio),left-7,y);
+    scatterCtx.textAlign = "center";
+    scatterCtx.fillText(compact.format(maxStock*ratio),x,bottom+15);
+  }
+  scatterPicks = [];
+  for (const record of [...pairs.filter(record => record.country !== activeId),...pairs.filter(record => record.country === activeId)]) {
+    const x = left + record.stock/maxStock*(right-left);
+    const y = bottom - record.flow/maxFlow*(bottom-top);
+    const active = record.country === activeId;
+    scatterCtx.beginPath();
+    scatterCtx.arc(x,y,active?6:4,0,Math.PI*2);
+    scatterCtx.fillStyle = active ? "#f4e8ad" : color;
+    scatterCtx.fill();
+    if (active) {
+      scatterCtx.fillStyle = "#edf5f7";
+      scatterCtx.textAlign = x > (left+right)/2 ? "right" : "left";
+      scatterCtx.fillText(countryById.get(record.country).name,x+(x > (left+right)/2 ? -9 : 9),y-9);
+    }
+    scatterPicks.push({id:record.country,x,y});
+  }
+}
+function position(event,target) {
+  const rect = target.getBoundingClientRect();
+  return [event.clientX-rect.left,event.clientY-rect.top];
+}
+function pickGlobe(x,y) {
+  for (const bar of [...barPicks].reverse()) {
+    if (Math.abs(x-bar.x) <= bar.half && y >= bar.y-bar.height-5 && y <= bar.y+7) return bar.id;
+  }
+  const ratio = Math.min(devicePixelRatio || 1,2);
+  return [...landPicks].reverse().find(({path})=>ctx.isPointInPath(path,x*ratio,y*ratio,"evenodd"))?.id;
+}
+globe.addEventListener("pointerdown",event => {
+  if (!event.isPrimary || event.button > 0) return;
+  cancelAnimationFrame(tweenFrame);
+  tip.hidden = true;
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY,lon:pose.lon,lat:pose.lat,moved:false};
+  globe.setPointerCapture(event.pointerId);
+});
+globe.addEventListener("pointermove",event => {
+  if (drag?.id === event.pointerId) {
+    const dx = event.clientX-drag.x, dy = event.clientY-drag.y;
+    drag.moved ||= Math.hypot(dx,dy) > 4;
+    if (drag.moved) {
+      pose.lon = drag.lon-dx*.4;
+      pose.lat = clamp(drag.lat+dy*.4,-85,85);
+      queueGlobe();
+    }
+    return;
+  }
+  if (event.pointerType !== "mouse") return;
+  const [x,y] = position(event,globe);
+  const id = pickGlobe(x,y);
+  tip.hidden = !id;
+  if (!id) return;
+  const country = countryById.get(id);
+  tip.textContent = country.name+" · "+format(rows.get(id)?.[metricKey],activeMetric().unit);
+  tip.style.left = clamp(x,90,Math.max(90,width-90))+"px";
+  tip.style.top = Math.max(72,y-12)+"px";
+});
+globe.addEventListener("pointerup",event => {
+  if (drag?.id !== event.pointerId) return;
+  if (!drag.moved) {
+    const id = pickGlobe(...position(event,globe));
+    if (id) focusCountry(id);
+  }
+  drag = null;
+});
+globe.addEventListener("pointercancel",()=>{drag = null;});
+globe.addEventListener("lostpointercapture",()=>{drag = null;});
+globe.addEventListener("pointerleave",()=>{tip.hidden = true;});
+function zoom(factor) {
+  cancelAnimationFrame(tweenFrame);
+  pose.zoom = clamp(pose.zoom*factor,.7,2.15);
+  queueGlobe();
+}
+globe.addEventListener("wheel",event=>{
+  event.preventDefault();
+  zoom(event.deltaY < 0 ? 1.1 : 1/1.1);
+},{passive:false});
+globe.addEventListener("keydown",event=>{
+  const delta = {ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[event.key];
+  if (delta) moveCamera({...pose,lon:pose.lon+delta[0],lat:clamp(pose.lat+delta[1],-85,85)},false);
+  else if (event.key === "+" || event.key === "=") zoom(1.15);
+  else if (event.key === "-") zoom(1/1.15);
+  else if (event.key === "Home") moveCamera(defaultPose,true);
+  else return;
+  event.preventDefault();
+});
+select("#zoom-in").addEventListener("click",()=>zoom(1.18));
+select("#zoom-out").addEventListener("click",()=>zoom(1/1.18));
+select("#reset").addEventListener("click",()=>moveCamera(defaultPose,true));
+select("#scale").addEventListener("change",()=>{queueGlobe();renderList();});
+entityEl.addEventListener("change",()=>applyEntity(true));
+yearEl.addEventListener("change",()=>applyYear());
+select("#metric").addEventListener("change",()=>{metricKey=select("#metric").value;applyYear(true);});
+searchEl.addEventListener("input",renderList);
+for (const target of [marketsEl,select("#pair-body")]) {
+  target.addEventListener("click",event => {
+    const button = event.target.closest("button[data-country]");
+    if (button) focusCountry(button.dataset.country);
+  });
+}
+select("#map-view").addEventListener("click",()=>{view="map";paintView();});
+select("#pair-view").addEventListener("click",()=>{view="comparison";paintView();});
+scatter.addEventListener("click",event => {
+  const [x,y] = position(event,scatter);
+  const hit = [...scatterPicks].reverse().find(point => Math.hypot(point.x-x,point.y-y) <= 12);
+  if (hit) focusCountry(hit.id);
+});
+new ResizeObserver(queueGlobe).observe(stage);
+new ResizeObserver(paintScatter).observe(select("#scatter"));
+motion.addEventListener("change",queueGlobe);
+document.title = dataset.title;
+select("#title").textContent = dataset.title;
+select("#subtitle").textContent = dataset.subtitle || "";
+select("#subtitle").hidden = !dataset.subtitle;
+select("#sample").hidden = !dataset.sample;
+select("#as-of").dateTime = dataset.asOf;
+select("#as-of").textContent = "数据更新 " + dataset.asOf;
+const comparisons = Boolean(dataset.flow && dataset.records.some(record => hasValue(record.stock) && hasValue(record.flow)));
+select("#view-buttons").hidden = !comparisons;
+if (comparisons) {
+  select("#stock-head").textContent = sectionLabel(dataset.stock);
+  select("#flow-head").textContent = sectionLabel(dataset.flow);
+}
+entityEl.replaceChildren(...dataset.entities.map(entity => make("option",entity.name,{value:entity.id})));
+entityEl.value = dataset.entities.find(entity => [...(recordsByEntity.get(entity.id)?.values() || [])].some(year => [...year.values()].some(record => hasValue(record.stock) || hasValue(record.flow))))?.id || dataset.entities[0].id;
+const hash = location.hash.slice(1);
+applyEntity(false);
+if (countryById.has(hash)) {
+  focusCountry(hash,false);
+  requestAnimationFrame(()=>{const button = Array.from(marketsEl.querySelectorAll("[data-country]")).find(item => item.dataset.country === hash);if(button) button.scrollIntoView({block:"nearest"});});
+}
+</script>
+</body>
+</html>

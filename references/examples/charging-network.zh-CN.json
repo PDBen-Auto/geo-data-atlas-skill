@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "sample": true,
+  "asOf": "2026-12-08",
+  "title": "充电终端覆盖 · 合成案例",
+  "subtitle": "所有数量均为虚构教学数据，不是市场调查",
+  "stock": {
+    "label": "期末在役量",
+    "unit": "台"
+  },
+  "flow": {
+    "label": "年度新增安装",
+    "unit": "台"
+  },
+  "entities": [
+    {
+      "id": "compressor",
+      "name": "直流终端",
+      "color": "#77e9cf"
+    },
+    {
+      "id": "inverter",
+      "name": "交流终端",
+      "color": "#f9ac68"
+    }
+  ],
+  "sources": [
+    {
+      "id": "synthetic-ledger",
+      "label": "虚构设备台账 v1（教学用途）"
+    },
+    {
+      "id": "synthetic-installations",
+      "label": "虚构安装验收单 v1（教学用途）"
+    }
+  ],
+  "records": [
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 13200,
+      "flow": 1580,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ],
+      "stockRange": [
+        11700,
+        14750
+      ],
+      "stockDate": "2025-12-31",
+      "note": "区间是演示假设，不是置信区间。"
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 8300,
+      "flow": 1040,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 7950,
+      "flow": 2230,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "IND",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 1910,
+      "flow": 1220,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "BRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 2470,
+      "flow": 1050,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CAN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 0,
+      "flow": null,
+      "sourceIds": [
+        "synthetic-ledger"
+      ],
+      "note": "已核对零值；年度量未知。"
+    },
+    {
+      "country": "JPN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": null,
+      "sourceIds": [],
+      "note": "两项都未知，不填零。"
+    },
+    {
+      "country": "FRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 610,
+      "sourceIds": [
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": 12400,
+      "flow": 1360,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": 7900,
+      "flow": 920,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 7850,
+      "flow": 1530,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 4680,
+      "flow": 930,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 9120,
+      "flow": 2320,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    }
+  ]
+}

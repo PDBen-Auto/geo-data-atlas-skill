@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geo Data Atlas"
+  short_description: "Build offline country data globes from authorized JSON"
+  default_prompt: "Use $geo-data-atlas to make an offline HTML globe from my country-level stock or annual-flow data, keeping sources and unknown values visible."

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "sample": true,
+  "asOf": "2026-12-08",
+  "title": "Annual shipments · synthetic case",
+  "subtitle": "All quantities are fictional teaching data, not market research",
+  "stock": {
+    "label": "Year-end active units",
+    "unit": "units"
+  },
+  "flow": {
+    "label": "Annual shipments",
+    "unit": "units"
+  },
+  "entities": [
+    {
+      "id": "compressor",
+      "name": "Industrial compressors",
+      "color": "#38CFC4"
+    },
+    {
+      "id": "inverter",
+      "name": "Industrial inverters",
+      "color": "#F9AC68"
+    }
+  ],
+  "sources": [
+    {
+      "id": "synthetic-ledger",
+      "label": "Fictional equipment ledger v1 (teaching only)"
+    },
+    {
+      "id": "synthetic-installations",
+      "label": "Fictional installation register v1 (teaching only)"
+    }
+  ],
+  "records": [
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 1580,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ],
+      "note": "Interval is a fictional scenario, not a statistical confidence interval."
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 1040,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 2230,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "IND",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 1220,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "BRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 1050,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CAN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": null,
+      "sourceIds": [
+        "synthetic-ledger"
+      ],
+      "note": "Confirmed fictional zero; annual flow is unknown."
+    },
+    {
+      "country": "JPN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": null,
+      "sourceIds": [],
+      "note": "Both metrics are unknown; do not fill with zero."
+    },
+    {
+      "country": "FRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "flow": 610,
+      "sourceIds": [
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": null,
+      "flow": 1360,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": null,
+      "flow": 920,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": null,
+      "flow": 1530,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": null,
+      "flow": 930,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": null,
+      "flow": 2320,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    }
+  ]
+}

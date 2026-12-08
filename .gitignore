@@ -1,0 +1,3 @@
+node_modules/
+.atlas-*.tmp
+.DS_Store

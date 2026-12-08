@@ -1,0 +1,14 @@
+{
+  "name": "geo-data-atlas-skill",
+  "version": "1.0.0-public",
+  "private": true,
+  "description": "Offline country aggregate atlas; public source edition; rights retained",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:examples": "node scripts/build-examples.mjs"
+  }
+}

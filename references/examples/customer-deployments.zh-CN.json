@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "sample": true,
+  "asOf": "2026-12-08",
+  "title": "活跃客户部署 · 合成案例",
+  "subtitle": "所有数量均为虚构教学数据，不是市场调查",
+  "stock": {
+    "label": "活跃部署组织",
+    "unit": "组织"
+  },
+  "entities": [
+    {
+      "id": "compressor",
+      "name": "工业空压机",
+      "color": "#38CFC4"
+    },
+    {
+      "id": "inverter",
+      "name": "工业变频器",
+      "color": "#F9AC68"
+    }
+  ],
+  "sources": [
+    {
+      "id": "synthetic-ledger",
+      "label": "虚构设备台账 v1（教学用途）"
+    },
+    {
+      "id": "synthetic-installations",
+      "label": "虚构安装验收单 v1（教学用途）"
+    }
+  ],
+  "records": [
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 13200,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ],
+      "stockRange": [
+        11700,
+        14750
+      ],
+      "stockDate": "2025-12-31",
+      "note": "区间是演示假设，不是置信区间。"
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 8300,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 7950,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "IND",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 1910,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "BRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 2470,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CAN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": 0,
+      "sourceIds": [
+        "synthetic-ledger"
+      ],
+      "note": "已核对零值；年度量未知。"
+    },
+    {
+      "country": "JPN",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "sourceIds": [],
+      "note": "两项都未知，不填零。"
+    },
+    {
+      "country": "FRA",
+      "entity": "compressor",
+      "year": 2025,
+      "stock": null,
+      "sourceIds": [
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": 12400,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "compressor",
+      "year": 2024,
+      "stock": 7900,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "USA",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 7850,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "DEU",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 4680,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    },
+    {
+      "country": "CHN",
+      "entity": "inverter",
+      "year": 2025,
+      "stock": 9120,
+      "sourceIds": [
+        "synthetic-ledger",
+        "synthetic-installations"
+      ]
+    }
+  ]
+}
