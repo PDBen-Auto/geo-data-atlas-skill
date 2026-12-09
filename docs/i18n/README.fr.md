@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+Retour volontaire de reproduction sur sept jours : après avoir généré l’exemple synthétique ci-dessous, ouvrir une Issue avec `[atlas-repro-20261209]` dans le titre. Indiquer langue, versions OS/Node, entrée (Profile, annuaire ou dépôt), distinction zéro/manquant, comparaison de la même année et étape bloquée. Partager uniquement un court extrait expurgé, sans données clients, sources privées, jetons ni chemins locaux. Aucun Star ni preuve d’installation requis. Interface toujours en anglais/chinois. La fenêtre se termine sept jours après le lancement public vérifié ; ensuite, assistance habituelle.
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **Comparer stocks par pays et quantités annuelles dans un globeHTML horsligne.**

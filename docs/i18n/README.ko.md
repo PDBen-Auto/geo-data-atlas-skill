@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+선택적인 7일 재현 피드백: 아래 합성 샘플을 생성한 뒤 제목에 `[atlas-repro-20261209]` 를 넣어 Issue를 제출하세요. 가이드 언어, OS·Node 버전, 유입 경로(Profile·디렉터리·저장소), 0과 결측 구분, 동일 연도 비교 일치 여부, 막힌 단계를 적습니다. 비식별 짧은 발췌만 공유하고 고객 데이터·비공개 자료·토큰·로컬 경로는 보내지 마세요. 참여는 자발적이며 Star나 설치 수를 요구하지 않습니다. UI는 영어와 중국어뿐입니다. 공개 확인 후 7일간 진행하며 이후에는 일반 지원으로 접수합니다.
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **국가별 운영 규모와 연간 수량을 하나의 오프라인 HTML 지구본에서 비교합니다.**

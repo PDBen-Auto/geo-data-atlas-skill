@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+Prueba voluntaria de reproducción de siete días: tras generar el ejemplo sintético de abajo, abre una Issue con `[atlas-repro-20261209]` en el título. Indica idioma, versiones de OS/Node, entrada (Profile, directorio o repositorio), distinción cero/desconocido, comparación del mismo año y paso bloqueado. Comparte solo un extracto depurado, sin datos de clientes, fuentes privadas, tokens ni rutas locales. No se solicitan Stars ni pruebas de instalación. La interfaz sigue en inglés/chino. La ventana termina siete días después del lanzamiento público verificado; después se admite soporte normal.
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **Compara existencias por país y cantidades anuales en un globoHTML sin conexión.**

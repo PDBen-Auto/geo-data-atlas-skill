@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+Freiwilliger Reproduktionstest über sieben Tage: Nach Erzeugung des synthetischen Beispiels unten ein Issue mit `[atlas-repro-20261209]` im Titel anlegen. Sprache, OS-/Node-Version, Einstieg (Profile, Verzeichnis oder Repository), Unterscheidung von Null und fehlenden Werten, Vergleich im selben Jahr und blockierten Schritt nennen. Nur kurze bereinigte Auszüge, keine Kunden- oder Privatdaten, Tokens oder lokalen Pfade teilen. Keine Stars oder Installationsnachweise erforderlich. Die UI bleibt Englisch/Chinesisch. Das Fenster endet sieben Tage nach bestätigtem öffentlichem Start; danach gilt normaler Support.
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **Länderbestände und Jahresmengen in einem offline nutzbaren HTML-Globus vergleichen.**

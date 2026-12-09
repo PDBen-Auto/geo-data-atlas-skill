@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+Optional seven-day reproduction feedback: after generating the bundled synthetic sample, open an Issue titled `[atlas-repro-20261209]` and state your guide language, OS and Node version, entry source (Profile, directory or repository), whether zero remains zero and missing remains unknown, whether the same-year comparison agrees with the sample, and any blocking step. Share only a short redacted excerpt; never submit customer data, private sources, tokens or local paths. Read the sample instructions below first. Participation is voluntary; no Stars or installations are requested as proof. UI languages remain English and Chinese. The feedback window ends seven days after the verified public launch; reports may be submitted later as ordinary support.
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](README.md) · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Deutsch](docs/i18n/README.de.md) · [Français](docs/i18n/README.fr.md) · [Español](docs/i18n/README.es.md) · [Português](docs/i18n/README.pt.md)
 
 **Compare country-level installed bases and annual activity in one offline HTML globe.**

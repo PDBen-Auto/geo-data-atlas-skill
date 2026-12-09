@@ -1,5 +1,14 @@
 # Geo Data Atlas
 
+<!-- atlas-repro-20261209:start -->
+
+任意の7日間再現フィードバック：下記の合成サンプルを生成した後、件名に `[atlas-repro-20261209]` を付けて Issue を作成してください。ガイド言語、OS・Node バージョン、入口（Profile・ディレクトリ・リポジトリ）、ゼロと欠損の区別、同年比較の一致、停止した手順を記載します。匿名化した短い抜粋だけを共有し、顧客情報・非公開資料・トークン・ローカルパスを送らないでください。参加は任意で、Star や導入数は求めません。UI は英語と中国語のみです。期間は公開確認から7日間で、その後は通常サポートとなります。
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **国別の稼働ストックと年間数量を、オフラインHTML地球儀で比較。**

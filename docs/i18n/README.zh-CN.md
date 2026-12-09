@@ -1,5 +1,14 @@
 # 地理数据图谱
 
+<!-- atlas-repro-20261209:start -->
+
+自愿参加七日复现反馈：按下文生成随包合成样例后，提交标题含 `[atlas-repro-20261209]` 的 Issue，说明指南语言、OS 与 Node 版本、入口来源（Profile、目录或仓库）、零值是否仍为零、缺失是否仍为未知、同年比较是否符合样例及具体卡点。仅提交脱敏短片段，不要上传客户数据、私有来源、令牌或本机路径。请先阅读下文样例步骤。参与自愿，不要求 Star 或安装量作证明。界面语言仍只有中英文。窗口在公开核验上线七日后结束，之后可按普通支持提交。
+
+[Issues](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues/new?title=%5Batlas-repro-20261209%5D)
+
+<!-- atlas-repro-20261209:end -->
+
+
 [English](../../README.md) · [简体中文](../../docs/i18n/README.zh-CN.md) · [日本語](../../docs/i18n/README.ja.md) · [한국어](../../docs/i18n/README.ko.md) · [Deutsch](../../docs/i18n/README.de.md) · [Français](../../docs/i18n/README.fr.md) · [Español](../../docs/i18n/README.es.md) · [Português](../../docs/i18n/README.pt.md)
 
 **把国家级存量与年度量做成一个可离线分享的交互地球。**
