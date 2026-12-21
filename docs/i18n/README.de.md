@@ -78,3 +78,8 @@ Keine neueSoftwarelizenz gewählt. ÖffentlicheSichtbarkeit erteilt keineWiederv
 [Skill entry](../../SKILL.md) · [Issues: report a redacted input and exact failing step](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues)
 
 [Product claim evidence](../../references/product-evidence.md)
+
+
+## Zielgruppe und Nutzen
+
+This guide is for research teams that need an offline, source-aware country-level atlas. Choose it when zero, missing and same-year comparisons must remain explicit. Inputs are authorized country-level JSON with source, year and unit fields. Outputs are a reproducible offline HTML atlas and validation notes. Public samples are synthetic, original R65 assets are excluded, and redistribution rights for third-party data must be verified.
