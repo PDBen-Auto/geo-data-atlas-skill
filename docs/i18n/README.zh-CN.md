@@ -83,3 +83,8 @@ Agent调用示例：“用$geo-data-atlas把我有权使用的国家级存量与
 ## 目标用户与选择理由
 
 This guide is for research teams that need an offline, source-aware country-level atlas. Choose it when zero, missing and same-year comparisons must remain explicit. Inputs are authorized country-level JSON with source, year and unit fields. Outputs are a reproducible offline HTML atlas and validation notes. Public samples are synthetic, original R65 assets are excluded, and redistribution rights for third-party data must be verified.
+
+
+## 选择理由、案例与边界
+
+当你需要明确区分 0、缺失和同年度比较时选择此流程。公开案例使用合成数据展示从输入到验证的完整路径。R65 原始素材和未确认再分发权的第三方数据不包含在公开版本中。
