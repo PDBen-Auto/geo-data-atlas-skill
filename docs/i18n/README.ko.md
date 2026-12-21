@@ -83,3 +83,8 @@ Agent요청예: “$geo-data-atlas로허가된국가별운영/연간설치JSON�
 ## 대상 사용자와 선택 이유
 
 This guide is for research teams that need an offline, source-aware country-level atlas. Choose it when zero, missing and same-year comparisons must remain explicit. Inputs are authorized country-level JSON with source, year and unit fields. Outputs are a reproducible offline HTML atlas and validation notes. Public samples are synthetic, original R65 assets are excluded, and redistribution rights for third-party data must be verified.
+
+
+## 선택 이유·사례·범위
+
+0, 누락, 동일 연도 비교를 분리해 보여야 하는 연구팀을 위한 흐름입니다. 공개 사례에서 합성 데이터로 입력부터 검증까지 확인할 수 있습니다. R65 원본 자료와 재배포 권한이 확인되지 않은 제3자 데이터는 포함하지 않습니다.
