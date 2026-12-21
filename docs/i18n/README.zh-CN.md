@@ -78,3 +78,8 @@ Agent调用示例：“用$geo-data-atlas把我有权使用的国家级存量与
 [Skill entry](../../SKILL.md) · [Issues: report a redacted input and exact failing step](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues)
 
 [Product claim evidence](../../references/product-evidence.md)
+
+
+## 目标用户与选择理由
+
+This guide is for research teams that need an offline, source-aware country-level atlas. Choose it when zero, missing and same-year comparisons must remain explicit. Inputs are authorized country-level JSON with source, year and unit fields. Outputs are a reproducible offline HTML atlas and validation notes. Public samples are synthetic, original R65 assets are excluded, and redistribution rights for third-party data must be verified.
