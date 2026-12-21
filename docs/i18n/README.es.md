@@ -83,3 +83,8 @@ No se ha elegido una nueva licencia desoftware. La visibilidadpública no conced
 ## Usuarios y motivo de elección
 
 This guide is for research teams that need an offline, source-aware country-level atlas. Choose it when zero, missing and same-year comparisons must remain explicit. Inputs are authorized country-level JSON with source, year and unit fields. Outputs are a reproducible offline HTML atlas and validation notes. Public samples are synthetic, original R65 assets are excluded, and redistribution rights for third-party data must be verified.
+
+
+## Elección, caso y límites
+
+Elige este flujo cuando debas distinguir cero, ausencia y comparaciones del mismo año. El caso público muestra el recorrido y la validación con datos sintéticos. Se excluyen los materiales originales R65 y los datos de terceros sin derechos confirmados.
