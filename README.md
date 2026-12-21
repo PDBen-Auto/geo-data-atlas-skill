@@ -78,3 +78,16 @@ No new software license has been selected. Public visibility is not a reuse or r
 [Skill entry](SKILL.md) · [Issues: report a redacted input and exact failing step](https://github.com/PDBen-Auto/geo-data-atlas-skill/issues)
 
 [Product claim evidence](references/product-evidence.md)
+
+
+## Product fit
+
+**Target users**  Research teams comparing country-level data with provenance.
+
+**Why choose this workflow**  Choose this when zero, missing and same-year comparisons must remain distinct in an offline map.
+
+**Inputs**  Authorized country-level JSON with source, year and unit fields. Outputs an offline HTML atlas, validation report and bilingual interface.
+
+**Case**  [Open the verified public case](https://pdben-auto.github.io/geo-data-atlas-skill/en/index.html)
+
+**Boundaries**  Public examples are synthetic. Original R65 assets and third-party data are excluded unless redistribution rights are confirmed.
